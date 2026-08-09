@@ -199,14 +199,14 @@ export const FILTERS: RetroFilter[] = [
     name: 'Original',
     tagline: 'The footage as shot',
     sksl: null,
-    param: { label: '—', default: 0.5 },
+    param: {label: '—', default: 0.5},
   },
   {
     id: 'vhs',
     name: 'VHS',
     tagline: '1985, taped over twice',
     sksl: VHS,
-    param: { label: 'Tape wear', default: 0.45 },
+    param: {label: 'Tape wear', default: 0.45},
     osd: true,
   },
   {
@@ -214,23 +214,25 @@ export const FILTERS: RetroFilter[] = [
     name: 'Super 8',
     tagline: 'Summer home movies',
     sksl: SUPER8,
-    param: { label: 'Grain', default: 0.4 },
+    param: {label: 'Grain', default: 0.4},
   },
   {
     id: 'crt',
     name: 'CRT',
     tagline: 'The living-room tube',
     sksl: CRT,
-    param: { label: 'Curvature', default: 0.5 },
+    param: {label: 'Curvature', default: 0.5},
   },
   {
     id: 'gameboy',
     name: 'Game Boy',
     tagline: 'Four shades of green',
     sksl: GAMEBOY,
-    param: { label: 'Pixel size', default: 0.35 },
+    param: {label: 'Pixel size', default: 0.35},
   },
 ];
 
-export const filterById = (id: string): RetroFilter =>
-  FILTERS.find((filter) => filter.id === id) ?? FILTERS[0]!;
+export const filterById = (id: string): RetroFilter => {
+  'worklet';
+  return FILTERS.find((filter) => filter.id === id) ?? FILTERS[0]!;
+};
